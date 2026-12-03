@@ -130,6 +130,8 @@
   window.GADS_LEAD_LABEL = "";  // напр. "AbCdEfGhIjKlMnOp"
   // Стабільний анонімний ID відвідувача (передається у воркер заявок)
   window.uhVid = (function(){try{var v=localStorage.getItem('uh_vid');if(!v){v='v-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('uh_vid',v);}return v;}catch(e){return '';}})();
+  // GA4 client_id і session_id (з cookie _ga і _ga_YM25PJ5GBJ) — щоб апрув з EnsoTraffic повернувся в GA4 як purchase цього ж відвідувача
+  window.uhGa = function(){try{var c=document.cookie,m=c.match(/(?:^|; )_ga=GA\d\.\d\.(\d+\.\d+)/),s=c.match(/(?:^|; )_ga_YM25PJ5GBJ=GS\d\.\d\.s?(\d+)/);return {cid:m?m[1]:"",sid:s?s[1]:""};}catch(e){return {cid:"",sid:""};}};
   // Клік-ID Google (gclid / gbraid / wbraid): зберігаємо на 90 днів, щоб не втратити при переходах сторінкою
   window.uhClick = (function(){try{var p=new URLSearchParams(location.search),o={},k=['gclid','gbraid','wbraid'],has=false;k.forEach(function(n){if(p.get(n)){o[n]=p.get(n);has=true;}});if(has){o.t=Date.now();localStorage.setItem('uh_click',JSON.stringify(o));return o;}var s=JSON.parse(localStorage.getItem('uh_click')||'null');return s&&Date.now()-s.t<7776e6?s:{};}catch(e){return {};}})();
   if (window.GADS_ID) {
@@ -696,7 +698,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: name, phone: phone, website: form.elements["website"].value, offer: OFFER_KEY,
                                    event_id: eventId, vid: window.uhVid || "", page_url: location.href,
-                                   gclid: (window.uhClick||{}).gclid || "", gbraid: (window.uhClick||{}).gbraid || "", wbraid: (window.uhClick||{}).wbraid || "" })
+                                   gclid: (window.uhClick||{}).gclid || "", gbraid: (window.uhClick||{}).gbraid || "", wbraid: (window.uhClick||{}).wbraid || "",
+                                   ga_cid: uhGa().cid, ga_sid: uhGa().sid })
           }).then(function (r) {
             return r.text().then(function (txt) {
               var data = null;
