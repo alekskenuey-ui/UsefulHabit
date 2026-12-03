@@ -130,6 +130,8 @@
   window.GADS_LEAD_LABEL = "";  // напр. "AbCdEfGhIjKlMnOp"
   // Стабільний анонімний ID відвідувача (передається у воркер заявок)
   window.uhVid = (function(){try{var v=localStorage.getItem('uh_vid');if(!v){v='v-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('uh_vid',v);}return v;}catch(e){return '';}})();
+  // Клік-ID Google (gclid / gbraid / wbraid): зберігаємо на 90 днів, щоб не втратити при переходах сторінкою
+  window.uhClick = (function(){try{var p=new URLSearchParams(location.search),o={},k=['gclid','gbraid','wbraid'],has=false;k.forEach(function(n){if(p.get(n)){o[n]=p.get(n);has=true;}});if(has){o.t=Date.now();localStorage.setItem('uh_click',JSON.stringify(o));return o;}var s=JSON.parse(localStorage.getItem('uh_click')||'null');return s&&Date.now()-s.t<7776e6?s:{};}catch(e){return {};}})();
   if (window.GADS_ID) {
     var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GADS_ID; document.head.appendChild(gs);
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
@@ -616,7 +618,7 @@
        який додає секретний ключ і передає заявку партнеру EnsoTraffic. Ключ у коді сторінки відсутній.
        На сторінці дві форми (.lead-form) — обидві обробляються однаково. */
     (function () {
-      var API_URL = "https://api.usefulhabit.review/lead";
+      var API_URL = "https://uh-lead-g.bender-delivery.workers.dev/lead"; // окремий воркер для Google: EnsoTraffic + Google-таблиця, без Meta
       var THANK_YOU = "thank-you.html";
       var OFFER_KEY = "free";   // low = Low Price, free = акція «2 упаковки в подарунок»
 
@@ -693,7 +695,8 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: name, phone: phone, website: form.elements["website"].value, offer: OFFER_KEY,
-                                   event_id: eventId, fbp: cookie("_fbp"), fbc: fbc(), vid: window.uhVid || "", page_url: location.href })
+                                   event_id: eventId, vid: window.uhVid || "", page_url: location.href,
+                                   gclid: (window.uhClick||{}).gclid || "", gbraid: (window.uhClick||{}).gbraid || "", wbraid: (window.uhClick||{}).wbraid || "" })
           }).then(function (r) {
             return r.text().then(function (txt) {
               var data = null;
