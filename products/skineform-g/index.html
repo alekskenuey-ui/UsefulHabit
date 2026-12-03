@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NDQR67JZ');
+  window.gtag = window.gtag || function(){ dataLayer.push(arguments); };</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Skineform — рослинна добавка з 10 компонентів | Useful Habit</title>
@@ -132,6 +140,9 @@
 </head>
 
 <body class="has-fixed-header font-sans text-slate-700 antialiased">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NDQR67JZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="site-header">
@@ -690,6 +701,7 @@
               if (window.console) console.log("Lead response:", r.status, data);
               if (data && data.status === "ok") {
                 // Подія Lead лише після успішно прийнятої заявки; той самий event_id піде з сервера (CAPI) для дедуплікації
+                window.dataLayer = window.dataLayer || []; dataLayer.push({ event: "generate_lead", transaction_id: eventId, lead_offer: OFFER_KEY });
                 if (window.gtag && window.GADS_ID && window.GADS_LEAD_LABEL) gtag("event", "conversion", { send_to: window.GADS_ID + "/" + window.GADS_LEAD_LABEL, transaction_id: eventId });
                 setTimeout(function () { window.location.href = THANK_YOU; }, 400);
                 return;
