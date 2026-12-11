@@ -290,6 +290,12 @@
                     <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+38 (0__) ___-__-__"
                            class="js-phone w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
                   </div>
+                  <div>
+                    <label for="email" class="mb-1 block text-xs font-bold uppercase tracking-wide text-forest-800">Електронна пошта <span class="font-medium normal-case tracking-normal text-slate-500">(за бажанням)</span></label>
+                    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"
+                           class="w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+                    <p class="mt-1 text-xs leading-snug text-slate-500">Можна не вказувати. Якщо хочете, залиште — надішлемо підтвердження замовлення.</p>
+                  </div>
                   <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
                     <label for="website">Не заповнюйте це поле</label>
                     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -514,6 +520,10 @@
             <label for="phone-2" class="sr-only">Номер телефону</label>
             <input id="phone-2" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+38 (0__) ___-__-__"
                    class="js-phone w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+            <label for="email-2" class="sr-only">Електронна пошта (за бажанням)</label>
+            <input id="email-2" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Пошта — за бажанням"
+                   class="w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+            <p class="-mt-1 text-xs leading-snug text-slate-500">Можна не вказувати. Якщо хочете, залиште — надішлемо підтвердження замовлення.</p>
             <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
               <input name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
@@ -684,6 +694,8 @@
           var phone = normalizePhone(form.elements["phone"].value);
           if (name.length < 2) { form.elements["name"].focus(); return show("Вкажіть, будь ласка, ваше ім'я.", false); }
           if (!phone)          { form.elements["phone"].focus(); return show("Введіть номер повністю: +38 (0XX) XXX-XX-XX.", false); }
+          var email = (form.elements["email"] ? form.elements["email"].value : "").trim();
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { form.elements["email"].focus(); return show("Схоже, у пошті є помилка. Перевірте її або залиште поле порожнім — воно не обов'язкове.", false); }
 
           btn.disabled = true; btn.textContent = "Надсилаємо…"; msg.className = "js-msg hidden";
           var eventId = "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
@@ -691,7 +703,7 @@
           fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name: name, phone: phone, website: form.elements["website"].value, offer: OFFER_KEY,
+            body: JSON.stringify({ name: name, phone: phone, email: email, website: form.elements["website"].value, offer: OFFER_KEY,
                                    event_id: eventId, fbp: cookie("_fbp"), fbc: fbc(), vid: window.uhVid || "", page_url: location.href })
           }).then(function (r) {
             return r.text().then(function (txt) {
