@@ -3,6 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  // Стабільний анонімний ID відвідувача → external_id (той самий іде з сервера в CAPI)
+  window.uhVid = (function(){try{var v=localStorage.getItem('uh_vid');if(!v){v='v-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('uh_vid',v);}return v;}catch(e){return '';}})();
+  fbq('init', '1695404558601030', window.uhVid ? {external_id: window.uhVid} : {});
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'Skineform', content_category: 'Огляд'});
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=1695404558601030&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <title>Skineform — рослинний комплекс для тих, хто стежить за вагою | Useful Habit</title>
   <meta name="description" content="Огляд рослинного комплексу Skineform у капсулах: склад із 10 рослинних компонентів, правила прийому, кількість упаковок на курс і застереження. Дієтична добавка, не є лікарським засобом." />
   <meta name="keywords" content="Skineform, Скінеформ, дієтична добавка, склад, ацерола, гарцинія, артишок, фенхель, ромашка, огляд" />
@@ -83,21 +103,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['Lora', 'Georgia', 'serif'] },
-          colors: {
-            mint: { 50: '#f4faf6', 100: '#ecf7ef', 200: '#d6eedd' },
-            forest: { 700: '#1f5a3d', 800: '#164a31', 900: '#0f3624' }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="../../assets/skineform-tw.css" />
   <style>
     html { scroll-behavior: smooth; }
     /* Тематичний фон: капсули, баночка, ваги, трекер, велосипед, фітнес... (assets/bg-icons.svg) */
@@ -116,26 +124,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/social.css">
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  // Стабільний анонімний ID відвідувача → external_id (той самий іде з сервера в CAPI)
-  window.uhVid = (function(){try{var v=localStorage.getItem('uh_vid');if(!v){v='v-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('uh_vid',v);}return v;}catch(e){return '';}})();
-  fbq('init', '1695404558601030', window.uhVid ? {external_id: window.uhVid} : {});
-  fbq('track', 'PageView');
-  fbq('track', 'ViewContent', {content_name: 'Skineform', content_category: 'Огляд'});
-  </script>
-  <noscript><img height="1" width="1" style="display:none" alt=""
-  src="https://www.facebook.com/tr?id=1695404558601030&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
 </head>
 
 <body class="has-fixed-header font-sans text-slate-700 antialiased">
@@ -145,7 +133,7 @@
     <div class="container">
       <div class="header-inner">
         <a href="../../" class="logo-link" aria-label="Useful Habit — на головну">
-          <img src="../../logo.png" alt="Useful Habit" class="logo-img" id="logo-img"
+          <img src="../../assets/logo-160.webp" alt="Useful Habit" width="52" height="52" class="logo-img" id="logo-img"
                onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block'" />
           <span class="logo-text" id="logo-fallback" style="display:none"><strong>Useful</strong> Habit</span>
         </a>
@@ -252,7 +240,7 @@
 
           <!-- Редакційна позначка -->
           <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
-            <span class="inline-flex items-center gap-1.5"><img src="../../logo.png" alt="" width="20" height="20" class="h-5 w-5 rounded-full bg-white object-contain ring-1 ring-emerald-100" />Редакція Useful Habit</span>
+            <span class="inline-flex items-center gap-1.5"><img src="../../assets/logo-160.webp" alt="" width="20" height="20" class="h-5 w-5 rounded-full bg-white object-contain ring-1 ring-emerald-100" />Редакція Useful Habit</span>
             <span aria-hidden="true">·</span>
             <span>Оновлено: <time datetime="2026-11-15">15 листопада 2026</time></span>
             <span aria-hidden="true">·</span>
@@ -268,7 +256,7 @@
 
               <!-- Щит з активу — виступає над рамкою -->
               <div class="absolute -top-10 left-1/2 h-20 w-20 -translate-x-1/2 overflow-hidden rounded-full border-4 border-white bg-mint-100 shadow-lg ring-2 ring-emerald-500">
-                <img src="../../assets/shield_icon.png" alt="" width="520" height="336" class="h-full w-full object-cover object-[44%_50%] scale-125" />
+                <img src="../../assets/shield_icon.webp" alt="" width="520" height="336" class="h-full w-full object-cover object-[44%_50%] scale-125" />
               </div>
 
               <div class="rounded-t-[24px] bg-gradient-to-br from-emerald-600 to-forest-700 px-6 pb-6 pt-14 text-center text-white">
@@ -444,7 +432,7 @@
           </ul>
         </div>
         <figure class="overflow-hidden rounded-3xl bg-emerald-100 shadow-lg shadow-emerald-900/10">
-          <img src="../../assets/step_schema.png" alt="Покрокова схема: 1 — прийом капсули зі склянкою води, 2 — збалансоване харчування, 3 — прогулянки та рух"
+          <img src="../../assets/step_schema.webp" srcset="../../assets/step_schema-640.webp 640w, ../../assets/step_schema.webp 1000w" sizes="(max-width: 768px) 100vw, 50vw" alt="Покрокова схема: 1 — прийом капсули зі склянкою води, 2 — збалансоване харчування, 3 — прогулянки та рух"
                width="1000" height="747" loading="lazy" class="h-full w-full object-cover" />
         </figure>
       </section>
