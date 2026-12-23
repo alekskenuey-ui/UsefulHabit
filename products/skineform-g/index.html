@@ -29,7 +29,7 @@
   <meta property="og:image:height" content="896" />
   <meta property="og:image:alt" content="Skineform серед рослинних інгредієнтів формули" />
   <meta property="article:published_time" content="2026-11-07T00:00:00+02:00" />
-  <meta property="article:modified_time" content="2026-11-15T00:00:00+02:00" />
+  <meta property="article:modified_time" content="2026-12-23T00:00:00+02:00" />
   <meta property="article:section" content="Огляди нутрицевтиків" />
   <meta property="og:locale" content="uk_UA" />
   <meta property="og:site_name" content="Useful Habit" />
@@ -60,7 +60,7 @@
         "description": "Рослинний комплекс у капсулах: склад, правила прийому та застереження. Дієтична добавка, не є лікарським засобом.",
         "inLanguage": "uk",
         "datePublished": "2026-11-07",
-        "dateModified": "2026-11-15",
+        "dateModified": "2026-12-23",
         "publisher": { "@id": "https://usefulhabit.review/#organization" },
         "primaryImageOfPage": "https://usefulhabit.review/assets/skineform-g.jpg",
         "about": { "@id": "https://usefulhabit.review/products/skineform-g/#product" },
@@ -90,21 +90,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['Lora', 'Georgia', 'serif'] },
-          colors: {
-            mint: { 50: '#f4faf6', 100: '#ecf7ef', 200: '#d6eedd' },
-            forest: { 700: '#1f5a3d', 800: '#164a31', 900: '#0f3624' }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="../../assets/skineform-g-tw.css" />
   <style>
     html { scroll-behavior: smooth; }
     /* Сторінка для Google Ads: без тематичного фону */
@@ -116,6 +104,10 @@
       content: ""; position: absolute; left: 0; top: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 9999px;
       background: #10b981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8'/%3E%3C/svg%3E") center/70% no-repeat;
     }
+    #quick-dialog { position: fixed; inset: auto 0 0 0; margin: 0 auto; border: 0; max-height: 100%; overflow-y: auto; }
+    #quick-dialog::backdrop { background: rgba(15,54,36,.6); }
+    @media (min-width: 640px) { #quick-dialog { inset: 0; margin: auto; } }
+    body { padding-bottom: 76px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
   <link rel="stylesheet" href="../../assets/site-header.css" />
@@ -152,7 +144,7 @@
     <div class="container">
       <div class="header-inner">
         <a href="../../" class="logo-link" aria-label="Useful Habit — на головну">
-          <img src="../../logo.png" alt="Useful Habit" class="logo-img" id="logo-img"
+          <img src="../../assets/logo-160.webp" alt="Useful Habit" width="52" height="52" class="logo-img" id="logo-img"
                onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block'" />
           <span class="logo-text" id="logo-fallback" style="display:none"><strong>Useful</strong> Habit</span>
         </a>
@@ -196,13 +188,13 @@
       <div class="grid items-start gap-6 lg:grid-cols-[3fr_2fr] lg:gap-x-14 lg:gap-y-6">
 
         <div class="lg:col-start-1 lg:row-start-1">
-          <span class="mb-3 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-800">🎄 Перед святами</span>
+          <span class="mb-3 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-800">20 капсул × 400 мг</span>
           <h1 id="hero-title" class="font-serif text-[26px] font-bold leading-tight text-forest-900 sm:text-4xl lg:text-5xl lg:leading-[1.12]">
-            Перекуси, пізні вечері, застілля — і режим харчування знову злетів?
+            Рослинні капсули Skineform: тримайте режим харчування без жорстких дієт
           </h1>
           <p class="mt-3 text-[15px] leading-relaxed text-slate-600 sm:mt-4 sm:text-lg">
-            <strong class="text-forest-800">Skineform</strong> — 10 рослин в одній капсулі: гарцинія, артишок, ацерола, фенхель, м'ята та інші.
-            Лише <strong class="text-forest-800">1–2 капсули на день</strong> під час їди як доповнення до раціону, щоб легше тримати режим <strong class="text-forest-800">без жорстких дієт</strong>.
+            Перекуси на бігу, пізні вечері, застілля? У кожній капсулі <strong class="text-forest-800">10 рослин</strong>: гарцинія, артишок, ацерола, фенхель, м'ята та інші.
+            Лише <strong class="text-forest-800">1–2 капсули на день</strong> під час їди як доповнення до раціону.
           </p>
 
 
@@ -214,7 +206,7 @@
             <li class="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white px-2.5 py-2 text-xs font-bold leading-snug text-forest-800 sm:gap-3 sm:px-4 sm:py-3 sm:text-sm"><span class="text-xl sm:text-2xl" aria-hidden="true">💬</span><span>Безкоштовна консультація</span></li>
             <li class="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white px-2.5 py-2 text-xs font-bold leading-snug text-forest-800 sm:gap-3 sm:px-4 sm:py-3 sm:text-sm"><span class="text-xl sm:text-2xl" aria-hidden="true">✋</span><span>Без зобов'язань</span></li>
           </ul>
-          <p class="mt-2 text-xs leading-snug text-slate-600">*При замовленні курсу. Актуальну ціну та умови акції назве консультант під час дзвінка.</p>
+          <p class="mt-2 text-xs leading-snug text-slate-600">*649 грн — ціна за одну упаковку. 2 упаковки в подарунок діють при замовленні курсу (зазвичай 2–3 упаковки). Суму за курс консультант підтверджує під час дзвінка.</p>
         </div>
 
         <!-- Форма -->
@@ -222,11 +214,15 @@
           <div id="request" class="scroll-mt-28 lg:sticky lg:top-28">
             <div class="relative rounded-[28px] border-[3px] border-emerald-500 bg-white shadow-2xl shadow-emerald-900/25 ring-8 ring-emerald-200/60">
               <div class="absolute -top-10 left-1/2 h-20 w-20 -translate-x-1/2 overflow-hidden rounded-full border-4 border-white bg-mint-100 shadow-lg ring-2 ring-emerald-500">
-                <img src="../../assets/shield_icon.png" alt="" width="520" height="336" class="h-full w-full scale-125 object-cover object-[44%_50%]" />
+                <img src="../../assets/shield_icon.webp" alt="" width="520" height="336" class="h-full w-full scale-125 object-cover object-[44%_50%]" />
               </div>
               <div class="rounded-t-[24px] bg-gradient-to-br from-emerald-600 to-forest-700 px-6 pb-6 pt-14 text-center text-white">
                 <h2 class="text-xl font-extrabold uppercase leading-tight tracking-wide sm:text-2xl">Курс + 2 упаковки в подарунок*</h2>
-                <p class="mt-2 text-sm leading-relaxed text-emerald-50">Залиште ім'я та телефон. Консультант передзвонить у робочий час, зазвичай за 10–15 хвилин, назве ціну й допоможе підібрати курс.</p>
+                <div class="mx-auto mt-3 max-w-xs rounded-2xl bg-white/15 px-4 py-3 ring-1 ring-white/40">
+                  <p class="text-4xl font-extrabold leading-none text-white">649 грн</p>
+                  <p class="mt-1.5 text-sm font-semibold leading-tight text-emerald-50">за упаковку · оплата при отриманні</p>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-emerald-50">Залиште ім'я та телефон. Консультант передзвонить у робочий час, безкоштовно підбере курс і порахує суму з подарунками.</p>
               </div>
               <div class="p-6">
                 <form id="lead-form" class="lead-form space-y-3.5" novalidate>
@@ -246,7 +242,7 @@
                   </div>
                   <button type="submit"
                           class="js-submit w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-4 text-sm font-extrabold uppercase leading-snug tracking-wide text-white shadow-lg shadow-emerald-600/40 transition hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-200 disabled:cursor-wait disabled:opacity-70 sm:text-base">
-                    Дізнатися ціну за акцією
+                    Замовити Skineform
                   </button>
                   <p class="text-center text-[11px] leading-snug text-slate-500">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних і передачу заявки представнику бренду відповідно до <a href="../../privacy/" class="underline">політики конфіденційності</a>.</p>
                   <p class="js-msg hidden rounded-xl px-3 py-2.5 text-sm" role="alert" aria-live="assertive"></p>
@@ -317,7 +313,7 @@
           <p class="mt-4 text-xs leading-relaxed text-slate-500">Skineform — дієтична добавка, а не лікарський засіб. Вона доповнює збалансоване харчування й рух і не замінює їх; результат індивідуальний.</p>
         </div>
         <figure class="overflow-hidden rounded-3xl bg-emerald-100 shadow-lg shadow-emerald-900/10">
-          <img src="../../assets/step_schema.png" alt="Схема: капсула зі склянкою води, збалансоване харчування, рух" width="1000" height="747" loading="lazy" class="h-full w-full object-cover" />
+          <img src="../../assets/step_schema.webp" srcset="../../assets/step_schema-640.webp 640w, ../../assets/step_schema.webp 1000w" sizes="(max-width: 1024px) 100vw, 50vw" alt="Схема: капсула зі склянкою води, збалансоване харчування, рух" width="1000" height="747" loading="lazy" class="h-full w-full object-cover" />
         </figure>
       </section>
 
@@ -327,11 +323,11 @@
         <div class="mt-6 grid gap-4 md:grid-cols-3">
           <div class="rounded-2xl bg-white p-5 ring-1 ring-amber-200"><div class="text-3xl" aria-hidden="true">🎁</div><h3 class="mt-2 font-extrabold text-forest-900">+2 упаковки до курсу</h3><p class="mt-1 text-sm leading-relaxed text-slate-600">На курс від 30 днів зазвичай потрібно 2–3 упаковки. За акцією до курсу додають ще дві.*</p></div>
           <div class="rounded-2xl bg-white p-5 ring-1 ring-amber-200"><div class="text-3xl" aria-hidden="true">💵</div><h3 class="mt-2 font-extrabold text-forest-900">Ніякого ризику з оплатою</h3><p class="mt-1 text-sm leading-relaxed text-slate-600">Передоплата не потрібна. Ви оплачуєте замовлення лише при отриманні на Новій Пошті.</p></div>
-          <div class="rounded-2xl bg-white p-5 ring-1 ring-amber-200"><div class="text-3xl" aria-hidden="true">📞</div><h3 class="mt-2 font-extrabold text-forest-900">Спершу консультація</h3><p class="mt-1 text-sm leading-relaxed text-slate-600">Консультант назве ціну, порахує упаковки на курс і відповість на запитання щодо складу. Рішення за вами.</p></div>
+          <div class="rounded-2xl bg-white p-5 ring-1 ring-amber-200"><div class="text-3xl" aria-hidden="true">📞</div><h3 class="mt-2 font-extrabold text-forest-900">Спершу консультація</h3><p class="mt-1 text-sm leading-relaxed text-slate-600">Консультант порахує упаковки й суму за курс, відповість на запитання щодо складу. Рішення за вами.</p></div>
         </div>
         <div class="mt-6 text-center">
-          <a href="#request" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-8 py-4 text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-emerald-600/40">Дізнатися ціну <span aria-hidden="true">→</span></a>
-          <p class="mt-2 text-xs text-slate-500">*При замовленні курсу. Умови акції назве консультант.</p>
+          <a href="#request" data-quick-open class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-8 py-4 text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-emerald-600/40">Замовити з подарунком* <span aria-hidden="true">→</span></a>
+          <p class="mt-2 text-xs text-slate-500">*649 грн за упаковку; 2 упаковки в подарунок при замовленні курсу.</p>
         </div>
       </section>
 
@@ -340,7 +336,7 @@
         <h2 id="how" class="text-center font-serif text-2xl font-bold text-forest-900 sm:text-3xl">Як замовити: 3 кроки</h2>
         <ol class="mt-8 grid gap-5 md:grid-cols-3">
           <li class="rounded-2xl border border-emerald-100 bg-mint-50 p-6"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500 text-lg font-extrabold text-white shadow-md">1</span><h3 class="mt-4 font-bold text-forest-800">Заявка за хвилину</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Лише ім'я та номер телефону.</p></li>
-          <li class="rounded-2xl border border-emerald-100 bg-mint-50 p-6"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500 text-lg font-extrabold text-white shadow-md">2</span><h3 class="mt-4 font-bold text-forest-800">Дзвінок консультанта</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">У робочий час, зазвичай за 10–15 хвилин: ціна, курс, умови акції.</p></li>
+          <li class="rounded-2xl border border-emerald-100 bg-mint-50 p-6"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500 text-lg font-extrabold text-white shadow-md">2</span><h3 class="mt-4 font-bold text-forest-800">Дзвінок консультанта</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">У робочий час: кількість упаковок, сума за курс, доставка.</p></li>
           <li class="rounded-2xl border border-emerald-100 bg-mint-50 p-6"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500 text-lg font-extrabold text-white shadow-md">3</span><h3 class="mt-4 font-bold text-forest-800">Отримання на Новій Пошті</h3><p class="mt-2 text-sm leading-relaxed text-slate-600">Оплачуєте при отриманні. Без передоплати.</p></li>
         </ol>
       </section>
@@ -361,9 +357,9 @@
       <section aria-labelledby="faq" class="rounded-3xl bg-white/90 p-6 shadow-lg shadow-emerald-900/5 sm:p-9">
         <h2 id="faq" class="font-serif text-2xl font-bold text-forest-900 sm:text-3xl">Часті запитання</h2>
         <div class="mt-6 divide-y divide-emerald-100 rounded-2xl border border-emerald-100 bg-white">
-          <details class="group p-5" open><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Скільки коштує?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Ціна залежить від кількості упаковок і чинної акції, тому ми не публікуємо цифру, яка може застаріти. Консультант назве актуальну ціну під час дзвінка, це безкоштовно.</p></details>
+          <details class="group p-5" open><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Скільки коштує?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Упаковка Skineform — 649 грн. Курс зазвичай складає 2–3 упаковки, і саме при замовленні курсу ще 2 упаковки додають у подарунок. Суму за ваш курс консультант підтвердить під час дзвінка, це безкоштовно.</p></details>
           <details class="group p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Чи треба платити наперед?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Ні. Оплата при отриманні у відділенні Нової Пошти.</p></details>
-          <details class="group p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Чи зобов'язує заявка до покупки?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Ні. Заявка — це запит на консультацію та ціну. Якщо умови не підійдуть, просто скажіть про це консультанту.</p></details>
+          <details class="group p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Чи зобов'язує заявка до покупки?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Ні. Заявка — це запит на дзвінок консультанта. Якщо умови не підійдуть, просто скажіть про це консультанту.</p></details>
           <details class="group p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Чому радять курс, а не одну упаковку?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Курс — від 30 днів. В упаковці 20 капсул, тож при 1–2 капсулах на день потрібно 2–3 упаковки. Саме при замовленні курсу діє акція «2 упаковки в подарунок».</p></details>
           <details class="group p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Хто мені зателефонує?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Представник бренду Skineform в Україні. Useful Habit лише передає заявку й не продає продукт самостійно.</p></details>
           <details class="group p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-forest-800">Це ліки?<span class="text-emerald-500 transition group-open:rotate-45" aria-hidden="true">＋</span></summary><p class="mt-3 text-sm leading-relaxed text-slate-600">Ні. Skineform — дієтична добавка. Вона не призначена для діагностики, лікування чи профілактики захворювань і не замінює збалансованого харчування, сну та руху.</p></details>
@@ -377,9 +373,9 @@
         <div class="grid items-center gap-8 rounded-3xl bg-gradient-to-br from-forest-900 to-forest-700 p-6 text-white shadow-xl sm:p-10 lg:grid-cols-2">
           <div>
             <p class="text-sm font-semibold uppercase tracking-widest text-amber-300">🎁 Акція діє при замовленні курсу</p>
-            <h2 id="final-cta" class="mt-2 font-serif text-2xl font-bold leading-snug sm:text-3xl">Почніть свята з режимом, а не з обіцянкою «з понеділка»</h2>
+            <h2 id="final-cta" class="mt-2 font-serif text-2xl font-bold leading-snug sm:text-3xl">Режим харчування сьогодні, а не «з понеділка»</h2>
             <ul class="mt-5 space-y-2 text-sm text-white/85">
-              <li class="flex items-start gap-2"><span class="text-emerald-300" aria-hidden="true">✓</span>2 упаковки в подарунок до курсу*</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-300" aria-hidden="true">✓</span>649 грн за упаковку, 2 упаковки в подарунок до курсу*</li>
               <li class="flex items-start gap-2"><span class="text-emerald-300" aria-hidden="true">✓</span>Оплата при отриманні, без передоплати</li>
               <li class="flex items-start gap-2"><span class="text-emerald-300" aria-hidden="true">✓</span>Безкоштовна консультація, заявка ні до чого не зобов'язує</li>
             </ul>
@@ -396,7 +392,7 @@
             </div>
             <button type="submit"
                     class="js-submit w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-4 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg shadow-emerald-600/40 transition hover:from-emerald-600 hover:to-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-200 disabled:cursor-wait disabled:opacity-70 sm:text-base">
-              Дізнатися ціну за акцією
+              Замовити Skineform
             </button>
             <p class="text-center text-[11px] leading-snug text-slate-500">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних і передачу заявки представнику бренду відповідно до <a href="../../privacy/" class="underline">політики конфіденційності</a>.</p>
             <p class="js-msg hidden rounded-xl px-3 py-2.5 text-sm" role="alert" aria-live="assertive"></p>
@@ -417,10 +413,36 @@
     </div>
   </main>
 
-  <!-- Мобільна нижня панель із CTA (ховається, коли форма у полі зору) -->
-  <div id="mobile-cta" class="glass fixed inset-x-0 bottom-0 z-30 border-t border-emerald-200 p-3 transition-transform duration-300 lg:hidden">
-    <a href="#request" class="block rounded-xl bg-emerald-600 py-3 text-center text-sm font-bold uppercase tracking-wide text-white shadow-md">🎁 Курс + 2 упаковки в подарунок*</a>
+  <!-- Закріплена панель швидкого замовлення (ховається, коли форма у полі зору) -->
+  <div id="mobile-cta" class="fixed inset-x-0 bottom-0 z-30 border-t border-emerald-200 bg-white px-3 pt-2.5 shadow-2xl transition-transform duration-300" style="padding-bottom:calc(.625rem + env(safe-area-inset-bottom))">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
+      <p class="min-w-0 leading-tight text-forest-900"><strong class="block text-base font-extrabold leading-tight">649 грн <span class="text-xs font-semibold text-slate-600">/ упаковка</span></strong><span class="block text-[11px] text-slate-600">+2 в подарунок при замовленні курсу</span></p>
+      <a href="#request" data-quick-open role="button" aria-haspopup="dialog" class="shrink-0 rounded-xl bg-emerald-600 px-3.5 py-3.5 text-center text-sm font-extrabold text-white shadow-md">Швидке замовлення</a>
+    </div>
   </div>
+
+  <!-- Швидке замовлення: ім'я + телефон -->
+  <dialog id="quick-dialog" aria-labelledby="quick-title" class="w-full max-w-md rounded-t-3xl bg-white p-5 text-slate-700 shadow-2xl sm:rounded-3xl">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h2 id="quick-title" class="text-xl font-extrabold leading-tight text-forest-900">Швидке замовлення Skineform</h2>
+        <p class="mt-1 text-sm leading-snug text-slate-600">649 грн / упаковка. При замовленні курсу (2–3 упаковки) — ще 2 в подарунок. Оплата при отриманні.</p>
+      </div>
+      <button type="button" data-quick-close aria-label="Закрити" class="-mr-1 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-2xl leading-none text-slate-600">×</button>
+    </div>
+    <form id="quick-form" class="lead-form mt-4 space-y-3" novalidate>
+      <label for="name-3" class="sr-only">Ваше ім'я</label>
+      <input id="name-3" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Ваше ім'я" class="w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+      <label for="phone-3" class="sr-only">Номер телефону</label>
+      <input id="phone-3" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+38 (0__) ___-__-__" class="js-phone w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+        <input name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <p class="js-msg hidden rounded-xl px-3 py-2.5 text-sm" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="js-submit w-full rounded-2xl bg-emerald-600 px-4 py-4 text-base font-extrabold text-white shadow-lg disabled:cursor-wait disabled:opacity-70">Замовити</button>
+      <p class="text-center text-[11px] leading-snug text-slate-500">Менеджер зателефонує, щоб підтвердити замовлення й суму. Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних і передачу заявки представнику бренду відповідно до <a href="../../privacy/" class="underline">політики конфіденційності</a>.</p>
+    </form>
+  </dialog>
 
 
   <!-- ============ FOOTER ============ -->
@@ -603,7 +625,37 @@
           entries.forEach(function (en) { en.isIntersecting ? visible.add(en.target) : visible.delete(en.target); });
           bar.style.transform = visible.size ? "translateY(110%)" : "";
         }, { threshold: 0.15 });
-        Array.prototype.forEach.call(document.querySelectorAll("form.lead-form"), function (f) { io.observe(f); });
+        Array.prototype.forEach.call(document.querySelectorAll("form.lead-form:not(#quick-form)"), function (f) { io.observe(f); });
+      }
+
+      // Швидке замовлення у спливному вікні. Без підтримки <dialog> посилання веде до основної форми.
+      var dlg = document.getElementById("quick-dialog");
+      if (dlg && dlg.showModal) {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-quick-open]"), function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            dlg.showModal();
+            document.documentElement.style.overflow = "hidden";
+            document.getElementById("name-3").focus();
+            (window.dataLayer = window.dataLayer || []).push({ event: "quick_form_open" });
+          });
+        });
+        dlg.querySelector("[data-quick-close]").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) {
+          var r = dlg.getBoundingClientRect();
+          if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) dlg.close();
+        } });
+        dlg.addEventListener("close", function () { document.documentElement.style.overflow = ""; dlg.style.bottom = ""; });
+        // Піднімаємо вікно над екранною клавіатурою
+        var vv = window.visualViewport;
+        if (vv) {
+          var lift = function () {
+            if (!dlg.open || window.innerWidth >= 640) return;
+            dlg.style.bottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px";
+            dlg.style.maxHeight = vv.height + "px";
+          };
+          vv.addEventListener("resize", lift); vv.addEventListener("scroll", lift);
+        }
       }
     })();
   </script>
