@@ -117,6 +117,10 @@
       content: ""; position: absolute; left: 0; top: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 9999px;
       background: #10b981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8'/%3E%3C/svg%3E") center/70% no-repeat;
     }
+    #quick-dialog { position: fixed; inset: auto 0 0 0; margin: 0 auto; border: 0; max-height: 100%; overflow-y: auto; }
+    #quick-dialog::backdrop { background: rgba(15,54,36,.6); }
+    @media (min-width: 640px) { #quick-dialog { inset: 0; margin: auto; } }
+    body { padding-bottom: 76px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
   <link rel="stylesheet" href="../../assets/site-header.css" />
@@ -183,7 +187,7 @@
         <span>Skineform</span>
       </nav>
 
-      <div class="grid items-start gap-8 lg:grid-cols-[3fr_2fr] lg:gap-x-14 lg:gap-y-8">
+      <div class="grid items-start gap-8 lg:grid-cols-[3fr_2fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
 
         <!-- A: заголовок + оферта (на мобільному — першим) -->
         <div class="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
@@ -191,9 +195,7 @@
           <h1 id="hero-title" class="font-serif text-3xl font-bold leading-tight text-forest-900 sm:text-4xl lg:text-5xl lg:leading-[1.12]">
             Skineform — рослинний помічник, коли важко тримати режим харчування
           </h1>
-          <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-            Перекуси на бігу, щільні обіди, пізні вечері, а попереду ще свята? Skineform — дієтична добавка з <strong class="text-forest-800">гарцинією, артишоком, ацеролою та травами</strong>, яку приймають як доповнення до раціону тим, хто <strong class="text-forest-800">стежить за вагою</strong> й хоче більше легкості та енергії щодня.
-          </p>
+          <p class="mt-2 text-sm font-semibold text-slate-600 lg:hidden">Дієтична добавка з гарцинією, артишоком та ацеролою</p>
 
           <!-- Фото (мобільний/планшет — одразу під заголовком) -->
           <div class="mt-5 lg:hidden">
@@ -202,7 +204,7 @@
                  srcset="../../assets/skineform-review-640.webp 640w, ../../assets/skineform-review.webp 1200w"
                  sizes="(max-width: 1024px) 100vw, 720px"
                  alt="Упаковка Skineform на кам'яному подіумі серед рослинних інгредієнтів"
-                 width="1200" height="896" fetchpriority="high" decoding="async" class="h-auto w-full" />
+                 width="1200" height="896" fetchpriority="high" decoding="async" class="h-44 w-full object-cover sm:h-auto" />
             <ul class="absolute inset-x-3 top-3 hidden grid-cols-4 gap-2 sm:grid xl:inset-x-4 xl:top-4 xl:gap-3" aria-label="Коротко про продукт">
               <li class="-rotate-2 flex flex-col items-center gap-1 rounded-2xl border border-white/80 bg-white/80 px-2 py-2 text-center shadow-lg sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5 sm:text-left lg:flex-col lg:gap-1 lg:px-2 lg:py-2 lg:text-center xl:flex-row xl:gap-2 xl:px-3 xl:py-2.5 xl:text-left shadow-emerald-900/10 ring-1 ring-emerald-100 backdrop-blur-md transition hover:rotate-0 hover:scale-105"><span class="text-xl leading-none xl:text-2xl" aria-hidden="true">🍃</span><span class="text-[12px] font-bold leading-tight text-forest-800 xl:text-[13px]">10 рослинних компонентів</span></li>
               <li class="rotate-1 flex flex-col items-center gap-1 rounded-2xl border border-white/80 bg-white/80 px-2 py-2 text-center shadow-lg sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5 sm:text-left lg:flex-col lg:gap-1 lg:px-2 lg:py-2 lg:text-center xl:flex-row xl:gap-2 xl:px-3 xl:py-2.5 xl:text-left shadow-emerald-900/10 ring-1 ring-emerald-100 backdrop-blur-md transition hover:rotate-0 hover:scale-105"><span class="text-xl leading-none xl:text-2xl" aria-hidden="true">💊</span><span class="text-[12px] font-bold leading-tight text-forest-800 xl:text-[13px]">20 капсул × 400 мг</span></li>
@@ -210,22 +212,29 @@
               <li class="rotate-2 flex flex-col items-center gap-1 rounded-2xl border border-white/80 bg-white/80 px-2 py-2 text-center shadow-lg sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5 sm:text-left lg:flex-col lg:gap-1 lg:px-2 lg:py-2 lg:text-center xl:flex-row xl:gap-2 xl:px-3 xl:py-2.5 xl:text-left shadow-emerald-900/10 ring-1 ring-emerald-100 backdrop-blur-md transition hover:rotate-0 hover:scale-105"><span class="text-xl leading-none xl:text-2xl" aria-hidden="true">💬</span><span class="text-[12px] font-bold leading-tight text-forest-800 xl:text-[13px]">Безкоштовна консультація</span></li>
             </ul>
           </figure>
+          </div>
+
+
+        </div>
+
+        <!-- B: опис та умови (на мобільному — після форми) -->
+        <div class="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
+          <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            Перекуси на бігу, щільні обіди, пізні вечері, а попереду ще свята? Skineform — дієтична добавка з <strong class="text-forest-800">гарцинією, артишоком, ацеролою та травами</strong>, яку приймають як доповнення до раціону тим, хто <strong class="text-forest-800">стежить за вагою</strong> й хоче більше легкості та енергії щодня.
+          </p>
           <ul class="mt-3 grid grid-cols-2 gap-2 sm:hidden" aria-label="Коротко про продукт">
             <li class="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white/90 px-2.5 py-2.5 shadow-sm"><span class="text-xl" aria-hidden="true">🍃</span><span class="text-xs font-bold leading-tight text-forest-800">10 рослинних компонентів</span></li>
             <li class="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white/90 px-2.5 py-2.5 shadow-sm"><span class="text-xl" aria-hidden="true">💊</span><span class="text-xs font-bold leading-tight text-forest-800">20 капсул × 400 мг</span></li>
             <li class="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white/90 px-2.5 py-2.5 shadow-sm"><span class="text-xl" aria-hidden="true">🕐</span><span class="text-xs font-bold leading-tight text-forest-800">1–2 капсули на день</span></li>
             <li class="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white/90 px-2.5 py-2.5 shadow-sm"><span class="text-xl" aria-hidden="true">💬</span><span class="text-xs font-bold leading-tight text-forest-800">Безкоштовна консультація</span></li>
           </ul>
-          </div>
-
-
           <!-- Оферта -->
           <ul class="mt-5 grid gap-2.5 sm:grid-cols-3" aria-label="Умови замовлення">
             <li class="flex items-center gap-2.5 rounded-2xl border-2 border-amber-300 bg-amber-50 px-3.5 py-3 text-sm font-bold leading-snug text-amber-900"><span class="text-2xl" aria-hidden="true">🎁</span><span>Акція: 2 упаковки в подарунок*</span></li>
             <li class="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-white px-3.5 py-3 text-sm font-bold leading-snug text-forest-800"><span class="text-2xl" aria-hidden="true">💵</span><span>Оплата при отриманні</span></li>
             <li class="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-white px-3.5 py-3 text-sm font-bold leading-snug text-forest-800"><span class="text-2xl" aria-hidden="true">📦</span><span>Доставка Новою Поштою по Україні</span></li>
           </ul>
-          <a href="#request" class="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-emerald-600/40 animate-[pulse_2.5s_ease-in-out_infinite] lg:hidden">Отримати 2 упаковки в подарунок* <span aria-hidden="true">→</span></a>
+          <a href="#request" data-quick-open class="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-emerald-600/40 animate-[pulse_2.5s_ease-in-out_infinite] lg:hidden">Отримати 2 упаковки в подарунок* <span aria-hidden="true">→</span></a>
 
           <!-- Кому підходить -->
           <div class="mt-5 rounded-2xl bg-white/90 px-4 py-4 ring-1 ring-emerald-100 sm:px-5">
@@ -264,7 +273,7 @@
                 <div class="mx-auto mt-4 max-w-xs rounded-2xl bg-white/15 px-4 py-3 ring-1 ring-white/40">
                   <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-100">Ціна</p>
                   <p class="mt-1 text-lg font-bold leading-none text-emerald-100"><s>899 грн</s></p>
-                  <p class="mt-0.5 text-5xl font-extrabold leading-none text-white">649 грн<span class="ml-1 text-sm font-semibold text-emerald-100">/ упаковка*</span></p>
+                  <p class="mt-0.5 text-5xl font-extrabold leading-none text-white">649 грн<span class="mt-1.5 block text-sm font-semibold leading-tight text-emerald-100">/ упаковка*</span></p>
                   <p class="mt-2 text-xs font-bold uppercase tracking-wide text-emerald-50">Курс - від 2х–3х упаковок<br>+ 2 упаковки в подарунок при замовленні курсу</p>
                 </div>
                 <p class="mt-3 text-sm leading-relaxed text-emerald-50">
@@ -285,7 +294,7 @@
                            class="js-phone w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
                   </div>
                   <div>
-                    <label for="email" class="mb-1 block text-xs font-bold uppercase tracking-wide text-forest-800">Електронна пошта <span class="font-medium normal-case tracking-normal text-slate-500">(не обов'язково, залиште пошту, якщо хочете першими дізнаватися про акції)</span></label>
+                    <label for="email" class="mb-1 block text-xs font-bold uppercase tracking-wide text-forest-800">Пошта <span class="font-medium normal-case tracking-normal text-slate-500">(за бажанням)</span></label>
                     <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"
                            class="w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
                   </div>
@@ -517,7 +526,6 @@
             <label for="email-2" class="sr-only">Електронна пошта (за бажанням)</label>
             <input id="email-2" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Пошта — за бажанням"
                    class="w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
-            <p class="-mt-1 text-xs leading-snug text-slate-500">Не обов'язково. Залиште пошту, якщо хочете першими дізнаватися про акції.</p>
             <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
               <input name="website" type="text" tabindex="-1" autocomplete="off" />
             </div>
@@ -545,10 +553,36 @@
     </div>
   </main>
 
-  <!-- Мобільна нижня панель із CTA (ховається, коли форма у полі зору) -->
-  <div id="mobile-cta" class="glass fixed inset-x-0 bottom-0 z-30 border-t border-emerald-200 p-3 transition-transform duration-300 lg:hidden">
-    <a href="#request" class="block rounded-xl bg-emerald-600 py-3 text-center text-sm font-bold uppercase tracking-wide text-white shadow-md">Від 649 грн/упаковка · 2 упаковки в подарунок*</a>
+  <!-- Закріплена панель швидкого замовлення (ховається, коли форма у полі зору) -->
+  <div id="mobile-cta" class="fixed inset-x-0 bottom-0 z-30 border-t border-emerald-200 bg-white px-3 pt-2.5 shadow-2xl transition-transform duration-300" style="padding-bottom:calc(.625rem + env(safe-area-inset-bottom))">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
+      <p class="min-w-0 leading-tight text-forest-900"><strong class="block text-base font-extrabold leading-tight">649 грн <span class="text-xs font-semibold text-slate-600">/ упаковка</span></strong><span class="block text-[11px] text-slate-600">+2 в подарунок при замовленні курсу</span></p>
+      <a href="#request" data-quick-open role="button" aria-haspopup="dialog" class="shrink-0 rounded-xl bg-emerald-600 px-3.5 py-3.5 text-center text-sm font-extrabold text-white shadow-md">Швидке замовлення</a>
+    </div>
   </div>
+
+  <!-- Швидке замовлення: ім'я + телефон -->
+  <dialog id="quick-dialog" aria-labelledby="quick-title" class="w-full max-w-md rounded-t-3xl bg-white p-5 text-slate-700 shadow-2xl sm:rounded-3xl">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h2 id="quick-title" class="text-xl font-extrabold leading-tight text-forest-900">Швидке замовлення Skineform</h2>
+        <p class="mt-1 text-sm leading-snug text-slate-600">649 грн / упаковка. При замовленні курсу (2–3 упаковки) — ще 2 в подарунок. Оплата при отриманні.</p>
+      </div>
+      <button type="button" data-quick-close aria-label="Закрити" class="-mr-1 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-2xl leading-none text-slate-600">×</button>
+    </div>
+    <form id="quick-form" class="lead-form mt-4 space-y-3" novalidate>
+      <label for="name-3" class="sr-only">Ваше ім'я</label>
+      <input id="name-3" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Ваше ім'я" class="w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+      <label for="phone-3" class="sr-only">Номер телефону</label>
+      <input id="phone-3" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+38 (0__) ___-__-__" class="js-phone w-full rounded-xl border-2 border-emerald-200 bg-mint-50 px-4 py-3.5 text-base placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100" />
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+        <input name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <p class="js-msg hidden rounded-xl px-3 py-2.5 text-sm" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="js-submit w-full rounded-2xl bg-emerald-600 px-4 py-4 text-base font-extrabold text-white shadow-lg disabled:cursor-wait disabled:opacity-70">Замовити</button>
+      <p class="text-center text-[11px] leading-snug text-slate-500">Менеджер зателефонує, щоб підтвердити замовлення й суму. Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних і передачу заявки представнику бренду відповідно до <a href="../../privacy/" class="underline">політики конфіденційності</a>.</p>
+    </form>
+  </dialog>
 
   <!-- ============ FOOTER ============ -->
   <footer class="bg-forest-900" aria-label="Підвал сайту">
@@ -729,7 +763,37 @@
           entries.forEach(function (en) { en.isIntersecting ? visible.add(en.target) : visible.delete(en.target); });
           bar.style.transform = visible.size ? "translateY(110%)" : "";
         }, { threshold: 0.15 });
-        Array.prototype.forEach.call(document.querySelectorAll("form.lead-form"), function (f) { io.observe(f); });
+        Array.prototype.forEach.call(document.querySelectorAll("form.lead-form:not(#quick-form)"), function (f) { io.observe(f); });
+      }
+
+      // Швидке замовлення у спливному вікні. Без підтримки <dialog> посилання веде до основної форми.
+      var dlg = document.getElementById("quick-dialog");
+      if (dlg && dlg.showModal) {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-quick-open]"), function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            dlg.showModal();
+            document.documentElement.style.overflow = "hidden";
+            document.getElementById("name-3").focus();
+            if (window.fbq) fbq("trackCustom", "QuickFormOpen");
+          });
+        });
+        dlg.querySelector("[data-quick-close]").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) {
+          var r = dlg.getBoundingClientRect();
+          if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) dlg.close();
+        } });
+        dlg.addEventListener("close", function () { document.documentElement.style.overflow = ""; dlg.style.bottom = ""; });
+        // Піднімаємо вікно над екранною клавіатурою
+        var vv = window.visualViewport;
+        if (vv) {
+          var lift = function () {
+            if (!dlg.open || window.innerWidth >= 640) return;
+            dlg.style.bottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px";
+            dlg.style.maxHeight = vv.height + "px";
+          };
+          vv.addEventListener("resize", lift); vv.addEventListener("scroll", lift);
+        }
       }
     })();
   </script>
