@@ -1021,7 +1021,7 @@
           <span class="eyebrow">20 капсул × 400 мг · Курс від 30 днів</span>
           <h1 id="hero-title">Skineform — рослинні капсули для легкого контролю раціону без жорстких дієт</h1>
           <p class="hero-lead">
-            Пізні вечері, щільні обіди та перекуси на ходу збивають режим? <strong>10 натуральних екстрактів і трав</strong> (гарцинія, артишок, ацерола, фенхель, м'ята) допомагають м'яко підтримати травлення й щоденні звички. Всього <strong>1–2 капсули під час їди</strong> — без підрахунку калорій і зривів.
+            Пізні вечері, щільні обіди та перекуси на ходу збивають режим? <strong>10 натуральних екстрактів і трав</strong> (гарцинія, артишок, ацерола, фенхель, м'ята) допомагають м'яко підтримати травлення й щоденні звички. Всього <strong>1–2 капсули під час їди</strong> — без підрахунку калорій і складних правил.
           </p>
 
           <div class="promo-banner" aria-label="Акційна пропозиція">
@@ -1312,7 +1312,7 @@
   </main>
 
   <!-- Варіант А: компактна закріплена панель (лише мобільні та планшети) -->
-  <div id="mobile-cta" class="mobile-cta is-hidden">
+  <div id="mobile-cta" class="mobile-cta">
     <div class="mobile-cta__inner">
       <div class="mobile-cta__info">
         <strong class="mobile-cta__price price-num">649 грн <span>/ уп.</span></strong>
@@ -1535,12 +1535,12 @@
         });
       });
 
-      /* Sticky mobile/tablet bar: show after 220px scroll and hide when an inline form is visible */
+      /* Sticky mobile/tablet bar: visible from the first screen, hidden while an inline form is visible */
       var bar = document.getElementById("mobile-cta");
       if (bar) {
         var visibleForms = new Set();
         var updateBar = function () {
-          var shouldShow = window.scrollY > 220 && visibleForms.size === 0;
+          var shouldShow = visibleForms.size === 0;
           bar.classList.toggle("is-hidden", !shouldShow);
         };
         if ("IntersectionObserver" in window) {
